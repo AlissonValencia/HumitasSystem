@@ -1,0 +1,413 @@
+/* style.css */
+:root {
+    --color-primary: #f97316; /* Naranja */
+    --color-secondary: #22c55e; /* Verde */
+    --color-bg-light: #f3f4f6; /* Gris claro */
+    --color-text-dark: #1f2937; /* Gris oscuro */
+    --color-text-light: #6b7280; /* Gris medio */
+    --color-white: #ffffff;
+    --color-gray-border: #e5e7eb;
+    --color-error-bg: #fee2e2;
+    --color-error-text: #991b1b;
+    --color-success-bg: #d1fae5;
+    --color-success-text: #065f46;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--color-bg-light);
+    color: var(--color-text-dark);
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-image: url('/images/background.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    position: relative;
+}
+
+/* Agrega una capa semitransparente sobre la imagen de fondo */
+body::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(255, 255, 255, 0.5); /* Opacidad del 70% */
+    z-index: -1;
+}
+
+header {
+    background-color: var(--color-white);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    padding: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 10;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--color-primary);
+    cursor: pointer;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+nav button, nav a {
+    padding: 0.5rem 1rem;
+    border-radius: 9999px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    border: none;
+    text-decoration: none;
+}
+
+.btn-nav {
+    color: var(--color-text-light);
+    background: none;
+}
+
+.btn-nav:hover {
+    color: var(--color-primary);
+}
+
+.btn-client {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.btn-client:hover {
+    background-color: #ea580c;
+}
+
+.btn-admin {
+    background-color: var(--color-secondary);
+    color: var(--color-white);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.btn-admin:hover {
+    background-color: #16a34a;
+}
+
+main {
+    flex-grow: 1;
+    padding-top: 5rem;
+    padding-left: 1rem;
+    padding-right: 1rem;
+    padding-bottom: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+footer {
+    background-color: var(--color-text-dark);
+    color: var(--color-white);
+    text-align: center;
+    padding: 1rem;
+    margin-top: auto;
+}
+
+.container {
+    background-color: var(--color-white);
+    padding: 2rem;
+    border-radius: 0.5rem;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+.flex {
+    display: flex;
+    gap: 2rem;
+}
+
+.flex-col {
+    flex-direction: column;
+}
+
+.flex-1 {
+    flex: 1;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.text-center { text-align: center; }
+h1 { font-size: 2.25rem; line-height: 2.5rem; font-weight: 800; color: #ea580c; margin-bottom: 1rem; }
+h2 { font-size: 1.5rem; line-height: 2rem; font-weight: 700; margin-bottom: 1rem; }
+h3 { font-size: 1.25rem; line-height: 1.75rem; font-weight: 700; margin-bottom: 0.5rem; }
+.subtitle { font-size: 1.125rem; line-height: 1.75rem; color: var(--color-text-light); margin-bottom: 1.5rem; }
+.button-group { display: flex; justify-content: center; gap: 1rem; }
+.section { background-color: var(--color-white); padding: 2rem; border-radius: 0.5rem; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); margin-bottom: 2rem; }
+
+.btn {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    border-radius: 9999px;
+    font-weight: 700;
+    text-align: center;
+    transition: background-color 0.3s ease;
+    cursor: pointer;
+    border: none;
+    color: var(--color-white);
+}
+
+.btn-primary { background-color: var(--color-primary); }
+.btn-primary:hover { background-color: #ea580c; }
+.btn-secondary { background-color: var(--color-secondary); }
+.btn-secondary:hover { background-color: #16a34a; }
+.btn-danger { background-color: #ef4444; }
+.btn-danger:hover { background-color: #dc2626; }
+.btn-full-width { width: 100%; }
+
+/* Auth Forms */
+.auth-form { max-width: 400px; margin: 0 auto; }
+
+/* Client page specific styles */
+.sidebar {
+    width: 33.333333%;
+    background-color: var(--color-white);
+    padding: 2rem;
+    border-radius: 0.5rem;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    min-width: 300px;
+    display: flex;
+    flex-direction: column;
+}
+
+.product-grid {
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+}
+
+.card {
+    background-color: var(--color-white);
+    border-radius: 0.5rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+
+.card:hover {
+    transform: scale(1.05);
+}
+
+.card img {
+    width: 100%;
+    height: 12rem;
+    object-fit: cover;
+}
+
+.card-body {
+    padding: 1rem;
+}
+
+.cart-list {
+    list-style-type: none;
+    padding: 0;
+    flex: 1;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--color-gray-border);
+}
+
+.cart-summary {
+    border-top: 1px solid var(--color-gray-border);
+    padding-top: 1rem;
+    margin-top: 1rem;
+}
+
+.total-text {
+    font-size: 1.25rem;
+    font-weight: 700;
+    display: flex;
+    justify-content: space-between;
+}
+
+.order-form {
+    margin-top: 1rem;
+}
+
+.form-group {
+    margin-bottom: 1rem;
+}
+
+input[type="text"],
+input[type="tel"],
+input[type="number"],
+input[type="email"],
+input[type="password"],
+select {
+    border: 1px solid var(--color-gray-border);
+    border-radius: 0.375rem;
+    padding: 0.5rem;
+    width: 100%;
+    font-size: 1rem;
+}
+
+.message-box {
+    padding: 1rem;
+    border-radius: 0.5rem;
+    margin-bottom: 1rem;
+    font-weight: 600;
+    text-align: center;
+}
+
+.success-message {
+    background-color: var(--color-success-bg);
+    color: var(--color-success-text);
+}
+
+.error-message {
+    background-color: var(--color-error-bg);
+    color: var(--color-error-text);
+}
+
+.orders-list {
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.orders-list .card {
+    margin-bottom: 0.5rem;
+}
+
+/* Admin page specific styles */
+.table-responsive {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+}
+
+th, td {
+    padding: 0.75rem;
+    text-align: left;
+    border-bottom: 1px solid var(--color-gray-border);
+}
+
+thead {
+    background-color: var(--color-bg-light);
+}
+
+.btn-group {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.inventory-section {
+    flex-wrap: wrap;
+}
+
+.production-form {
+    align-items: flex-end;
+    flex-wrap: wrap;
+}
+
+.production-form .btn {
+    margin-top: 1rem;
+}
+
+.production-history {
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.production-history .card {
+    margin-bottom: 0.5rem;
+}
+
+/* Modal styles */
+.modal-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 50;
+}
+
+.modal-content {
+    background-color: var(--color-white);
+    padding: 2rem;
+    border-radius: 0.5rem;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    width: 90%;
+    max-width: 500px;
+}
+
+.modal-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+.modal-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+}
+
+/* Responsive styles */
+@media (max-width: 768px) {
+    .flex {
+        flex-direction: column;
+    }
+    .sidebar {
+        width: 100%;
+        min-width: unset;
+        margin-top: 1rem;
+    }
+    .nav-actions {
+        flex-direction: column;
+        align-items: flex-end;
+    }
+    nav button {
+        width: 100%;
+        text-align: right;
+    }
+    .production-form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}

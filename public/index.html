@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Las Humitas de LitaLupita</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Las Humitas de LitaLupita</div>
+        <nav>
+            <div class="nav-actions">
+                <button id="nav-client-btn" class="btn-nav hidden">Cliente</button>
+                <button id="nav-admin-btn" class="btn-nav hidden">Administrador</button>
+                <button id="auth-btn" class="btn-client">Iniciar Sesión</button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Home page -->
+        <div id="home-page" class="page active">
+            <div class="container text-center">
+                <h1>Bienvenido al sistema de Las Humitas de LitaLupita</h1>
+                <p class="subtitle">Realiza tus pedidos o gestiona el inventario de forma sencilla.</p>
+                <div class="button-group">
+                    <button id="show-login-btn" class="btn btn-primary">Iniciar Sesión</button>
+                    <button id="show-register-btn" class="btn btn-secondary">Registrarse</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Login page -->
+        <div id="login-page" class="page">
+            <div class="container auth-form">
+                <h2>Iniciar Sesión</h2>
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="login-email">Correo Electrónico</label>
+                        <input type="email" id="login-email" required placeholder="ejemplo@correo.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Contraseña</label>
+                        <input type="password" id="login-password" required placeholder="Ingresa tu contraseña">
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full-width">Iniciar Sesión</button>
+                    <button type="button" id="back-to-home-from-login" class="btn btn-secondary btn-full-width" style="margin-top: 1rem;">Volver</button>
+                </form>
+                <div id="login-message-box" class="message-box hidden"></div>
+            </div>
+        </div>
+
+        <!-- Register page -->
+        <div id="register-page" class="page">
+            <div class="container auth-form">
+                <h2>Registrarse</h2>
+                <form id="register-form">
+                    <div class="form-group">
+                        <label for="register-name">Nombre</label>
+                        <input type="text" id="register-name" required placeholder="Ingresa tu nombre completo">
+                    </div>
+                    <div class="form-group">
+                        <label for="register-email">Correo Electrónico</label>
+                        <input type="email" id="register-email" required placeholder="ejemplo@correo.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="register-password">Contraseña</label>
+                        <input type="password" id="register-password" required placeholder="Mínimo 6 caracteres, 1 mayúscula, 1 número">
+                    </div>
+                    <div class="form-group">
+                        <label for="register-role">Rol</label>
+                        <select id="register-role">
+                            <option value="client">Cliente</option>
+                            <option value="admin">Administrador</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-secondary btn-full-width">Registrarse</button>
+                    <button type="button" id="back-to-home-from-register" class="btn btn-primary btn-full-width" style="margin-top: 1rem;">Volver</button>
+                </form>
+                <div id="register-message-box" class="message-box hidden"></div>
+            </div>
+        </div>
+
+        <!-- Client page -->
+        <div id="client-page" class="page">
+            <div class="flex">
+                <div class="flex-1">
+                    <h2>Nuestros Productos</h2>
+                    <div id="product-list" class="product-grid">
+                        <!-- Products will be injected here -->
+                    </div>
+                    <div id="client-message-box" class="message-box hidden" style="margin-top: 1rem;"></div>
+                    <h3>Mis Pedidos</h3>
+                    <div id="client-orders-list">
+                        <!-- Client orders will be injected here -->
+                    </div>
+                </div>
+                <div class="sidebar">
+                    <h3>Carrito de Compras</h3>
+                    <ul id="cart-list" class="cart-list">
+                        <!-- Cart items will be injected here -->
+                    </ul>
+                    <div id="cart-summary" class="cart-summary">
+                        <div class="total-text">
+                            <span>Total:</span>
+                            <span id="cart-total">$0.00</span>
+                        </div>
+                        <form id="order-form" class="order-form">
+                            <h4>Datos de Envío</h4>
+                            <div class="form-group">
+                                <label for="customer-name">Nombre</label>
+                                <input type="text" id="customer-name" required placeholder="Ingresa tu nombre completo">
+                            </div>
+                            <div class="form-group">
+                                <label for="customer-phone">Teléfono</label>
+                                <input type="tel" id="customer-phone" required placeholder="10 dígitos, ej. 0912345678">
+                            </div>
+                            <div class="form-group">
+                                <label for="customer-address">Dirección</label>
+                                <input type="text" id="customer-address" required placeholder="Ingresa tu dirección de entrega">
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-full-width">Realizar Pedido</button>
+                        </form>
+                        <div id="order-message-box" class="message-box hidden" style="margin-top: 1rem;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin page -->
+        <div id="admin-page" class="page">
+            <div class="flex-col">
+                <div class="section">
+                    <h2>Gestión de Pedidos</h2>
+                    <div id="admin-orders-list" class="orders-list">
+                        <!-- Admin orders will be injected here -->
+                    </div>
+                    <div id="admin-order-message-box" class="message-box hidden" style="margin-top: 1rem;"></div>
+                </div>
+
+                <div class="section">
+                    <h2>Inventario y Producción</h2>
+                    <div id="admin-inventory-list" class="inventory-section">
+                        <!-- Inventory will be injected here -->
+                    </div>
+                    
+                    <form id="production-form" class="flex production-form">
+                        <div class="form-group flex-1">
+                            <label for="sal-quantity">Humitas de Sal producidas</label>
+                            <input type="number" id="sal-quantity" min="0" value="0">
+                        </div>
+                        <div class="form-group flex-1">
+                            <label for="dulce-quantity">Humitas de Dulce producidas</label>
+                            <input type="number" id="dulce-quantity" min="0" value="0">
+                        </div>
+                        <button type="submit" class="btn btn-secondary">Registrar Producción</button>
+                    </form>
+                    <div id="production-message-box" class="message-box hidden" style="margin-top: 1rem;"></div>
+
+                    <h3>Historial de Producción</h3>
+                    <div id="production-log-list" class="production-history">
+                        <!-- Production log will be injected here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2024 Las Humitas de LitaLupita. Todos los derechos reservados.</p>
+    </footer>
+
+    <!-- Modal for order status update -->
+    <div id="status-modal" class="modal-container hidden">
+        <div class="modal-content">
+            <h3 class="modal-title">Actualizar Estado del Pedido</h3>
+            <p>Estado actual: <span id="modal-current-status"></span></p>
+            <div class="form-group">
+                <label for="new-status-select">Nuevo Estado:</label>
+                <select id="new-status-select">
+                    <option value="Pendiente">Pendiente</option>
+                    <option value="En Preparación">En Preparación</option>
+                    <option value="Entregado">Entregado</option>
+                </select>
+            </div>
+            <div class="modal-buttons">
+                <button id="modal-cancel-btn" class="btn btn-secondary">Cancelar</button>
+                <button id="modal-save-btn" class="btn btn-primary">Guardar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
